@@ -37,16 +37,14 @@ export function ProjectRepo(props: { repo: Repository } & ClassProps): JSX.Eleme
                 </div>
             </Show>
 
-            <Link url={props.repo.url + "/stargazers"} class="text-white! no-underline!">
-                <div class="flex flex-row gap-2 items-center hover-offset">
-                    <OcStarfill2
-                        size={20}
-                        color="#E3B341"
-                        class="align-middle size-4 md:size-auto"
-                        style={{ "filter": "drop-shadow(0px 0px 4px #E3B34188)" }}/>
-                    <p class="text-white! no-underline!">{humanize(props.repo.stars)}</p>
-                </div>
-            </Link>
+            <div class="flex flex-row gap-2 items-center">
+                <OcStarfill2
+                    size={20}
+                    color="#E3B341"
+                    class="align-middle size-4 md:size-auto"
+                    style={{ "filter": "drop-shadow(0px 0px 4px #E3B34188)" }}/>
+                <p class="text-white! no-underline!">{humanize(props.repo.stars)}</p>
+            </div>
 
             <Show when={props.repo.license}>
                 <Link noReferrer newSite
